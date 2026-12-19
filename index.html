@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110d">
+<title>MABAR PRO MAX — Divine Ultimate System</title>
+<style>
+:root{--gold:#e8c66a;--accent:#27945b;--accent2:#9be7bd;--glow:rgba(39,148,91,.22);--glass:rgba(5,16,15,.76);--line:rgba(232,198,106,.38)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#050b09;color:#fff;font-family:Arial,sans-serif}
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;display:none}
+.bg-shade{position:fixed;inset:0;background:linear-gradient(135deg,rgba(2,8,6,.72),rgba(3,10,8,.48));z-index:-1}
+.app{max-width:1500px;margin:auto;min-height:100vh;padding:0 16px 18px}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--gold);background:rgba(3,12,10,.72);padding:0 16px}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}.logo span,.gold{color:var(--gold)}.logo small{display:block;font-size:8px;letter-spacing:3px;color:var(--accent2);margin-top:3px}
+.top-right{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:bold}.live{color:#62e6a0}
+main{display:grid;gap:12px;padding:14px 0}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 20px var(--glow);padding:14px;min-width:0;backdrop-filter:blur(9px)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px}.tag{font-size:10px;color:var(--accent2);letter-spacing:2px}.hero h1{font-size:clamp(28px,4vw,48px);margin:7px 0}.hero h1 span{color:var(--gold)}.hero p{color:#ddd;font-size:12px}
+.stopwatch{min-width:220px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px}.stopwatch small,.section-title span{color:var(--gold);font-size:9px;letter-spacing:1.5px}.stopwatch h2{font-size:28px;color:var(--gold);margin:5px}
+button{border:1px solid var(--line);border-radius:7px;background:linear-gradient(115deg,var(--accent),var(--accent2));color:#06110b;font-weight:800;cursor:pointer;padding:9px 12px;font-size:10px;transition:.18s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button:active{transform:scale(.97)}button.secondary{background:rgba(12,30,23,.95);color:#fff}button.danger{background:#923c35;color:#fff;border-color:#d77a70}button:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat small{font-size:9px;color:var(--accent2);letter-spacing:1px}.stat h2{font-size:25px;color:var(--gold);margin:5px 0}
+.stat input{font-size:19px;font-weight:bold;color:var(--gold);padding:5px}
+input,select{width:100%;padding:10px;margin:5px 0;color:#fff;background:rgba(3,12,10,.88);border:1px solid var(--line);border-radius:7px;outline:none;font-size:12px}input::placeholder{color:#bcbcbc}select option{background:#101a16}
+.layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:12px}.extras{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--line)}.section-title h2{font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:9px}.tab{flex:1}.tab.active{outline:2px solid var(--gold);background:var(--gold);color:#171208}
+.player-list,.playlist{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:280px}.player,.track{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;background:rgba(5,18,15,.68);border:1px solid var(--line);border-radius:7px;font-size:11px}.player span,.track span{overflow-wrap:anywhere}.empty{text-align:center;color:#ccc;padding:20px 5px;font-size:11px}
+.music-display{display:flex;align-items:center;gap:12px;padding:10px;background:rgba(5,18,15,.6);border:1px solid var(--line);border-radius:8px}.music-art{font-size:30px;color:var(--gold)}.music-display h3{font-size:12px;overflow-wrap:anywhere}.music-display p{font-size:10px;color:#ccc;margin-top:4px}.progress{display:flex;align-items:center;gap:7px;font-size:10px}.progress input{flex:1}
+.music-controls{display:flex;justify-content:center;gap:8px;margin:7px}
+.timer-container{display:grid;grid-template-columns:1fr 1fr;gap:9px}.timer-box{padding:11px;background:rgba(5,18,15,.6);border:1px solid var(--line);border-radius:8px;min-width:0}.timer-box h3{font-size:11px;color:var(--gold)}.big-timer{text-align:center;font-size:30px;font-weight:bold;color:var(--gold);margin:12px 0}.timer-inputs{display:flex;gap:6px}.timer-inputs input{text-align:center;min-width:0}.timer-box .btnrow button{flex:1;padding:8px 3px}
+.heart-content{display:flex;align-items:center;gap:14px}.heart-icon{font-size:38px;color:#ff5874;animation:beat 1s infinite}.heart-bpm{font-size:30px;font-weight:bold;color:var(--gold)}.heart-bpm small{font-size:11px}.heart-condition{font-size:10px;color:#9be7bd;margin-top:3px}.heart-wave{height:25px;margin:9px 0;background:linear-gradient(90deg,transparent 0 5%,#27945b 5% 6%,transparent 6% 12%,#27945b 12% 13%,transparent 13% 20%,#27945b 20% 21%,transparent 21%);opacity:.7;animation:wave 1.2s linear infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.2)}45%{transform:scale(1)}}@keyframes wave{to{background-position:80px 0}}
+.heart-header{display:flex;justify-content:space-between;font-size:10px;color:var(--gold);margin-bottom:12px}.heart-live{color:#62e6a0}
+footer{text-align:center;color:var(--gold);font-size:9px;padding:5px}
+.wall-tools{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.wall-tools label{background:linear-gradient(115deg,var(--accent),var(--accent2));color:#06110b;padding:10px 12px;border-radius:7px;font-size:10px;font-weight:bold;cursor:pointer}.wall-tools input{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#10251a;border:1px solid var(--gold);padding:10px 15px;border-radius:8px;font-size:12px;z-index:10;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(4,1fr)}.layout,.extras{grid-template-columns:1fr}.hero{align-items:flex-start}}
+@media(max-width:560px){.app{padding:0 9px 80px}.topbar{padding:0 8px;height:58px}.logo{font-size:16px}.top-right{gap:7px;font-size:9px}.top-right .live{display:none}.hero{flex-direction:column}.stopwatch{width:100%}.stats{grid-template-columns:repeat(2,1fr)}.timer-container{grid-template-columns:1fr}.card{padding:11px}.wall-tools{right:8px;bottom:8px}.player-list,.playlist{max-height:240px}}
+</style>
+</head>
+<body>
+<video id="bgVideo" autoplay muted loop playsinline></video><div class="bg-shade"></div>
+<div class="app">
+<header class="topbar">
+ <div class="logo">MABAR<span>PRO</span><small>DIVINE ULTIMATE SYSTEM</small></div>
+ <div class="top-right"><div class="live">● SYSTEM ONLINE</div><div id="clock">00:00:00</div><button id="fullscreenBtn" class="secondary">⛶ FULL SCREEN</button></div>
+</header>
+<main>
+<section class="card" aria-label="Heart rate simulation">
+ <div class="heart-header"><span>♥ HEART RATE HOST</span><span class="heart-live" id="heartStatus">● LIVE • SIMULASI</span></div>
+ <div class="heart-content"><div class="heart-icon" id="heartIcon">♥</div><div><div class="heart-bpm"><span id="heartBpm">78</span> <small>BPM</small></div><div class="heart-condition" id="heartCondition">NORMAL • SIMULASI</div></div></div>
+ <div class="heart-wave"></div><button id="heartToggle">STOP SIMULASI</button>
+</section>
+<section class="card hero">
+ <div><span class="tag">MOBILE LEGENDS • STREAMER SYSTEM</span><h1>LET'S <span>MABAR</span></h1><p>Welcome to gaming lobby by-iman.</p></div>
+ <div class="stopwatch"><small>STOPWATCH</small><h2 id="stopwatch">00:00:00</h2><div class="btnrow"><button id="swStart">START</button><button id="swPause" class="secondary">PAUSE</button><button id="swReset" class="secondary">RESET</button></div></div>
+</section>
+<section class="stats">
+ <div class="card stat"><small>TOTAL PEMAIN</small><h2 id="total">0</h2></div>
+ <div class="card stat"><small>MABAR ANTRI</small><h2 id="antriCount">0</h2></div>
+ <div class="card stat"><small>MABAR VIP</small><h2 id="vipCount">0</h2></div>
+ <div class="card stat"><small>FAST TRACK</small><h2 id="fastCount">0</h2></div>
+ <div class="card stat"><small>🏆 TOTAL WIN</small><input id="winCount" type="number" min="0" value="0"><button data-stat="winCount">+ WIN</button></div>
+ <div class="card stat"><small>💀 TOTAL LOSE</small><input id="loseCount" type="number" min="0" value="0"><button data-stat="loseCount">+ LOSE</button></div>
+ <div class="card stat"><small>🔥 WIN STREAK</small><input id="wsCount" type="number" min="0" value="0"><button data-stat="wsCount">+ WS</button></div>
+</section>
+<section class="layout">
+ <div class="card"><div class="section-title"><h2>PLAYER REGISTRATION</h2><span>01 / INPUT</span></div>
+  <input id="playerName" placeholder="Masukkan nama pemain..." maxlength="40" autocomplete="off">
+  <select id="playerType"><option value="antri">Mabar Antri</option><option value="vip">Mabar VIP</option><option value="fast">Mabar Fast Track</option></select>
+  <button id="addPlayer" style="width:100%;margin-top:6px">+ TAMBAHKAN PEMAIN</button>
+ </div>
+ <div class="card"><div class="section-title"><h2>LOBBY MANAGEMENT</h2><span>02 / LIVE</span></div>
+  <div class="tabs"><button class="tab active" data-tab="antri">ANTRI</button><button class="tab" data-tab="vip">VIP</button><button class="tab" data-tab="fast">FAST TRACK</button></div>
+  <div id="playerList" class="player-list"></div>
+ </div>
+</section>
+<section class="extras">
+ <div class="card"><div class="section-title"><h2>🎵 LIVE MUSIC PLAYER</h2><span>03 / MUSIC</span></div>
+  <div class="music-display"><div class="music-art">♫</div><div><h3 id="songName">Belum ada musik</h3><p id="musicStatus">Pilih file audio dari perangkat</p></div></div>
+  <input type="file" id="musicFiles" accept="audio/*" multiple>
+  <div class="progress"><span id="musicCurrent">00:00</span><input type="range" id="musicSeek" min="0" max="1000" value="0"><span id="musicDuration">00:00</span></div>
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <div class="music-controls"><button id="prevSong" class="secondary">⏮</button><button id="playMusic">▶ PLAY</button><button id="nextSong" class="secondary">⏭</button></div>
+  <label for="musicVolume" class="tag">VOLUME MUSIK</label><input type="range" id="musicVolume" min="0" max="1" step=".01" value=".7">
+  <div id="musicPlaylist" class="playlist"><div class="empty">Playlist masih kosong.</div></div>
+ </div>
+ <div class="card"><div class="section-title"><h2>⏱ MULTI TIMER</h2><span>04 / TIMER</span></div>
+  <div class="timer-container">
+   <div class="timer-box"><h3>MABAR TIMER</h3><div id="mabarTimer" class="big-timer">00:00</div><div class="timer-inputs"><input type="number" id="mabarMinutes" placeholder="Menit" min="0" max="999"><input type="number" id="mabarSeconds" placeholder="Detik" min="0" max="59"></div><div class="btnrow"><button data-timer="mabar" data-action="set">SET</button><button data-timer="mabar" data-action="start">START</button><button data-timer="mabar" data-action="pause" class="secondary">PAUSE</button><button data-timer="mabar" data-action="reset" class="secondary">RESET</button></div></div>
+   <div class="timer-box"><h3>BREAK TIMER</h3><div id="breakTimer" class="big-timer">00:00</div><div class="timer-inputs"><input type="number" id="breakMinutes" placeholder="Menit" min="0" max="999"><input type="number" id="breakSeconds" placeholder="Detik" min="0" max="59"></div><div class="btnrow"><button data-timer="break" data-action="set">SET</button><button data-timer="break" data-action="start">START</button><button data-timer="break" data-action="pause" class="secondary">PAUSE</button><button data-timer="break" data-action="reset" class="secondary">RESET</button></div></div>
+  </div>
+ </div>
+</section>
+<footer>MABAR PRO MAX © 2026 | DIVINE ULTIMATE SYSTEM • DATA TERSIMPAN DI PERANGKAT INI</footer>
+</main>
+</div>
+<div class="wall-tools"><label for="videoBackground">🎬 GANTI WALLPAPER</label><input type="file" id="videoBackground" accept="video/mp4,video/webm,video/ogg"><button id="autoColor">🎨 AUTO WARNA</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "mabarProMax_v2";
+const state = {players:[],stats:{winCount:0,loseCount:0,wsCount:0},tab:"antri",music:[],musicIndex:0};
+function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(notify._timer);notify._timer=setTimeout(()=>t.classList.remove("show"),2200)}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({players:state.players,stats:state.stats}))}catch(e){notify("Penyimpanan browser tidak tersedia")}}
+function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");if(Array.isArray(d.players))state.players=d.players;if(d.stats)Object.keys(state.stats).forEach(k=>state.stats[k]=Math.max(0,Number(d.stats[k])||0))}catch(e){console.warn("Data tersimpan tidak dapat dibaca",e)}}
+function renderPlayers(){const list=$("playerList");const filtered=state.players.filter(p=>p.type===state.tab);list.replaceChildren();if(!filtered.length){const e=document.createElement("div");e.className="empty";e.textContent="Belum ada pemain di kategori ini.";list.append(e)}else filtered.forEach(p=>{const row=document.createElement("div");row.className="player";const name=document.createElement("span");name.textContent=p.name;const del=document.createElement("button");del.className="danger";del.textContent="HAPUS";del.addEventListener("click",()=>{state.players=state.players.filter(x=>x.id!==p.id);save();renderPlayers();notify("Pemain dihapus")});row.append(name,del);list.append(row)});$("total").textContent=state.players.length;$("antriCount").textContent=state.players.filter(p=>p.type==="antri").length;$("vipCount").textContent=state.players.filter(p=>p.type==="vip").length;$("fastCount").textContent=state.players.filter(p=>p.type==="fast").length}
+function addPlayer(){const input=$("playerName");const name=input.value.trim();if(!name){notify("Masukkan nama pemain terlebih dahulu");input.focus();return}state.players.push({id:Date.now()+Math.random(),name,type:$("playerType").value});save();input.value="";state.tab=$("playerType").value;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));renderPlayers();notify("Pemain berhasil ditambahkan")}
+$("addPlayer").addEventListener("click",addPlayer);$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderPlayers()}));
+Object.keys(state.stats).forEach(id=>{$(id).addEventListener("change",()=>{state.stats[id]=Math.max(0,Math.floor(Number($(id).value)||0));$(id).value=state.stats[id];save()});$(id).value=state.stats[id]});
+document.querySelectorAll("[data-stat]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.stat;state.stats[id]++;$(id).value=state.stats[id];save()}));
+function clock(){ $("clock").textContent=new Date().toLocaleTimeString("id-ID",{hour12:false})}clock();setInterval(clock,1000);
+let swElapsed=0,swStarted=0,swInterval=null;
+function swDisplay(){const s=Math.floor(swElapsed/1000);$("stopwatch").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":")}
+function swTick(){swElapsed=Date.now()-swStarted;swDisplay()}
+$("swStart").addEventListener("click",()=>{if(swInterval)return;swStarted=Date.now()-swElapsed;swInterval=setInterval(swTick,250);swTick()});
+$("swPause").addEventListener("click",()=>{if(swInterval){clearInterval(swInterval);swInterval=null;swTick()}});
+$("swReset").addEventListener("click",()=>{clearInterval(swInterval);swInterval=null;swElapsed=0;swDisplay()});
+const timers={mabar:{remaining:0,initial:0,interval:null},break:{remaining:0,initial:0,interval:null}};
+function fmt(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function timerDraw(key){$(key+"Timer").textContent=fmt(timers[key].remaining)}
+function timerSet(key){const mins=Math.max(0,Number($(key+"Minutes").value)||0),secs=Math.max(0,Math.min(59,Number($(key+"Seconds").value)||0));const total=Math.floor(mins*60+secs);if(!total){notify("Masukkan durasi timer");return}clearInterval(timers[key].interval);timers[key].interval=null;timers[key].remaining=timers[key].initial=total;timerDraw(key);notify(key.toUpperCase()+" timer diatur")}
+function timerStart(key){const t=timers[key];if(t.interval)return;if(t.remaining<=0){notify("Atur durasi timer terlebih dahulu");return}t.end=Date.now()+t.remaining*1000;t.interval=setInterval(()=>{t.remaining=Math.max(0,(t.end-Date.now())/1000);timerDraw(key);if(t.remaining<=0){clearInterval(t.interval);t.interval=null;notify(key.toUpperCase()+" TIMER SELESAI!");if("Notification" in window&&Notification.permission==="granted")new Notification(key.toUpperCase()+" timer selesai")}},200)}
+function timerPause(key){const t=timers[key];if(t.interval){t.remaining=Math.max(0,(t.end-Date.now())/1000);clearInterval(t.interval);t.interval=null;timerDraw(key)}}
+function timerReset(key){const t=timers[key];clearInterval(t.interval);t.interval=null;t.remaining=t.initial;timerDraw(key)}
+document.querySelectorAll("[data-timer]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.timer,a=b.dataset.action;if(a==="set")timerSet(k);if(a==="start")timerStart(k);if(a==="pause")timerPause(k);if(a==="reset")timerReset(k)}));
+let heartOn=true;function heartBeat(){if(!heartOn)return;const bpm=74+Math.floor(Math.random()*13);$("heartBpm").textContent=bpm;$("heartCondition").textContent="NORMAL • SIMULASI"}
+const heartInterval=setInterval(heartBeat,1800);$("heartToggle").addEventListener("click",()=>{heartOn=!heartOn;$("heartToggle").textContent=heartOn?"STOP SIMULASI":"MULAI SIMULASI";$("heartStatus").textContent=heartOn?"● LIVE • SIMULASI":"● PAUSED";$("heartIcon").style.animationPlayState=heartOn?"running":"paused";if(heartOn)heartBeat()});
+const audio=$("audioPlayer");let objectUrls=[];
+function timeText(sec){if(!Number.isFinite(sec))return"00:00";return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(Math.floor(sec%60)).padStart(2,"0")}
+function renderPlaylist(){const box=$("musicPlaylist");box.replaceChildren();if(!state.music.length){const e=document.createElement("div");e.className="empty";e.textContent="Playlist masih kosong.";box.append(e);return}state.music.forEach((track,i)=>{const row=document.createElement("div");row.className="track";const label=document.createElement("span");label.textContent=(i===state.musicIndex?"▶ ":"")+track.name;const play=document.createElement("button");play.textContent="PUTAR";play.addEventListener("click",()=>playTrack(i));row.append(label,play);box.append(row)})}
+function playTrack(i){if(!state.music.length)return;state.musicIndex=(i+state.music.length)%state.music.length;audio.src=state.music[state.musicIndex].url;$("songName").textContent=state.music[state.musicIndex].name;$("musicStatus").textContent="Memutar dari perangkat";renderPlaylist();audio.play().then(()=>{$("playMusic").textContent="❚❚ PAUSE"}).catch(()=>{notify("Tekan PLAY untuk mengizinkan audio");$("playMusic").textContent="▶ PLAY"})}
+$("musicFiles").addEventListener("change",e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith("audio/"));files.forEach(f=>{const url=URL.createObjectURL(f);objectUrls.push(url);state.music.push({name:f.name,url})});if(files.length){renderPlaylist();playTrack(state.music.length-files.length);notify(files.length+" lagu ditambahkan")}e.target.value=""});
+$("playMusic").addEventListener("click",()=>{if(!state.music.length){notify("Pilih file musik terlebih dahulu");$("musicFiles").click();return}if(audio.paused)playTrack(state.musicIndex);else{audio.pause();$("playMusic").textContent="▶ PLAY"}});
+$("prevSong").addEventListener("click",()=>playTrack(state.musicIndex-1));$("nextSong").addEventListener("click",()=>playTrack(state.musicIndex+1));
+$("musicVolume").addEventListener("input",e=>audio.volume=Number(e.target.value));audio.volume=.7;
+audio.addEventListener("timeupdate",()=>{$("musicCurrent").textContent=timeText(audio.currentTime);$("musicDuration").textContent=timeText(audio.duration);if(Number.isFinite(audio.duration)&&audio.duration>0&&!$("musicSeek").matches(":active"))$("musicSeek").value=audio.currentTime/audio.duration*1000});
+$("musicSeek").addEventListener("input",e=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(e.target.value)/1000*audio.duration});
+audio.addEventListener("ended",()=>playTrack(state.musicIndex+1));audio.addEventListener("error",()=>{$("musicStatus").textContent="File audio tidak dapat diputar";$("playMusic").textContent="▶ PLAY"});
+let wallpaperUrl=null;$("videoBackground").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("video/")){notify("Pilih file video yang valid");return}if(wallpaperUrl)URL.revokeObjectURL(wallpaperUrl);wallpaperUrl=URL.createObjectURL(file);$("bgVideo").src=wallpaperUrl;$("bgVideo").style.display="block";$("bgVideo").play().catch(()=>notify("Tekan play video jika autoplay diblokir"));notify("Wallpaper berhasil diganti");e.target.value=""});
+const themes=[["#176b43","#9be7bd","rgba(39,148,91,.22)"],["#7839b5","#d6b4ff","rgba(120,57,181,.25)"],["#176aa0","#8bd8ff","rgba(23,106,160,.25)"],["#a34b25","#ffc18d","rgba(163,75,37,.25)"],["#a12c55","#ff9cbd","rgba(161,44,85,.25)"],["#9a7620","#ffe08a","rgba(154,118,32,.25)"]];
+let themeIndex=0;$("autoColor").addEventListener("click",()=>{themeIndex=(themeIndex+1)%themes.length;const t=themes[themeIndex];document.documentElement.style.setProperty("--accent",t[0]);document.documentElement.style.setProperty("--accent2",t[1]);document.documentElement.style.setProperty("--glow",t[2]);notify("Tema warna berhasil diganti")});
+$("fullscreenBtn").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){notify("Fullscreen tidak didukung browser ini")}});document.addEventListener("fullscreenchange",()=>{$("fullscreenBtn").textContent=document.fullscreenElement?"⛶ EXIT FULL SCREEN":"⛶ FULL SCREEN"});
+load();Object.keys(state.stats).forEach(id=>$(id).value=state.stats[id]);renderPlayers();Object.keys(timers).forEach(timerDraw);
+window.addEventListener("beforeunload",()=>objectUrls.forEach(url=>URL.revokeObjectURL(url)));
+</script>
+</body>
+</html>
